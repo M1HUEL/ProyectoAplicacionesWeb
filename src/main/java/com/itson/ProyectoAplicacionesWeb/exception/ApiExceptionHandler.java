@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
@@ -166,6 +167,35 @@ public class ApiExceptionHandler {
                 estado.value(),
                 estado.getReasonPhrase(),
                 "No tienes permisos para acceder a este recurso.",
+                request.getRequestURI()
+        );
+
+        return ResponseEntity.status(estado).body(respuesta);
+    }
+
+    /**
+     * Maneja las credenciales incorrectas del inicio de sesión.
+     *
+     * Spring Security convierte el UsernameNotFoundException en
+     * BadCredentialsException para no revelar si el correo existe.
+     * Por eso se responde siempre con el mismo mensaje.
+     *
+     * HTTP 401 Unauthorized.
+     */
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorRespuestaDTO> manejarCredencialesInvalidas(
+            BadCredentialsException ex,
+            HttpServletRequest request) {
+
+        log.warn("Credenciales incorrectas al procesar {}", request.getRequestURI());
+
+        HttpStatus estado = HttpStatus.UNAUTHORIZED;
+
+        ErrorRespuestaDTO respuesta = new ErrorRespuestaDTO(
+                LocalDateTime.now(),
+                estado.value(),
+                estado.getReasonPhrase(),
+                "Correo o contraseña incorrectos.",
                 request.getRequestURI()
         );
 

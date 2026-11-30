@@ -1,6 +1,6 @@
 # Librería Raudskinna 📚
 
-Proyecto académico de **Aplicaciones Web**: plataforma de comercio electrónico de libros desarrollada con Spring Boot, Thymeleaf y MySQL. Incluye las vistas de cliente, el panel administrativo y la API REST documentada en `PROYECTO.md`.
+Proyecto académico de **Aplicaciones Web**: plataforma de comercio electrónico de libros desarrollada con Spring Boot, Thymeleaf y MySQL. Incluye el panel administrativo, la API REST documentada en `PROYECTO.md` y las plantillas Thymeleaf originales. El storefront consumidor de la API está en el repositorio separado `ecommerce-libros-frontend`.
 
 ## Requisitos previos para la instalación
 
@@ -67,9 +67,14 @@ Proyecto académico de **Aplicaciones Web**: plataforma de comercio electrónico
 
 ## Instrucciones para ejecutar el backend y el frontend
 
-No existe un proyecto frontend separado: las pantallas son plantillas **Thymeleaf** servidas por el mismo backend Spring Boot. No se requiere Node.js ni `npm install`.
+El sistema se ejecuta en dos componentes separados que se comunican únicamente por HTTP:
 
-Desde la raíz del repositorio:
+1. **Backend (este repositorio):** API REST, panel administrativo y plantillas Thymeleaf originales.
+2. **Frontend (`ecommerce-libros-frontend`):** storefront estático en HTML, CSS y JavaScript Vanilla que consume la API.
+
+### Backend
+
+Desde la raíz de este repositorio:
 
 ```powershell
 # Windows (PowerShell)
@@ -85,9 +90,17 @@ En CMD: `mvnw.cmd spring-boot:run`. También se puede ejecutar la clase principa
 
 Una vez iniciado:
 
-- Tienda: `http://localhost:8080`
 - Panel administrativo: `http://localhost:8080/admin/login`
 - API REST: `http://localhost:8080/api/**`
+- Vistas Thymeleaf originales: `http://localhost:8080` (solo como referencia; la tienda actual es el frontend separado)
+
+### Frontend
+
+Clonar `ecommerce-libros-frontend` y servirlo en el puerto 5500 con VS Code Live Server o con `python -m http.server 5500`. Abrir:
+
+- `http://localhost:5500/index.html`
+
+No abrir los archivos con `file://`: los módulos ES y `fetch` requieren HTTP. El backend permite por defecto los orígenes `http://localhost:5500` y `http://127.0.0.1:5500` mediante CORS. Los pasos completos y el flujo de demostración están en el `README.md` del frontend.
 
 Para ejecutar las pruebas automatizadas:
 
@@ -103,7 +116,7 @@ bash ./mvnw clean test
 
 - **MySQL:** las credenciales son las que cada integrante define en `DB_USERNAME` y `DB_PASSWORD`; no hay usuario ni contraseña fijos en el repositorio.
 - **Administrador:** correo `admin@raudskinna.com`; contraseña igual al valor de `RAUDSKINNA_ADMIN_PASSWORD`. `DataInitializer` crea la cuenta si todavía no existe. Cambiar la variable después no actualiza una contraseña ya guardada.
-- **Clientes:** registrar un usuario desde el formulario de registro o desde `POST /api/auth/registro`. Para los endpoints protegidos, obtener el JWT con `POST /api/auth/login` y enviarlo como `Authorization: Bearer <token>`.
+- **Clientes:** registrar un usuario desde `http://localhost:5500/pages/registro.html`, desde el formulario Thymeleaf o desde `POST /api/auth/registro`. Para los endpoints protegidos, obtener el JWT con `POST /api/auth/login` y enviarlo como `Authorization: Bearer <token>`. El storefront guarda el token en `localStorage` y lo renueva al iniciar sesión de nuevo (vigencia de 1 hora).
 - **Postman:** importar `Postman/Raudskinna_API_Clientes.postman_collection.json` y el entorno `Postman/Raudskinna_local.postman_environment.json`, que define `baseUrl=http://localhost:8080`.
 
 ## Tecnologías utilizadas
@@ -140,5 +153,7 @@ bash ./mvnw clean test
     │       └── application.properties
     └── test/java/...                pruebas unitarias, de repositorio e integración
 ```
+
+El storefront se encuentra en el repositorio `ecommerce-libros-frontend`, con `index.html`, `pages/`, `css/` y `js/` (servicios, páginas y componentes de interfaz). No depende de Thymeleaf: consume solo la API REST.
 
 La arquitectura por capas, los endpoints, el modelo de datos, las funcionalidades administrativas y las evidencias de pruebas se documentan en [`PROYECTO.md`](PROYECTO.md).

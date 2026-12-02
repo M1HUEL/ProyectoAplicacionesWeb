@@ -19,7 +19,7 @@
 
   <section class="panel pedido">
 
-    <div style="margin: 1rem 0;">
+    <div class="pedido-estado">
       <span class="estado-orden"
             th:classappend="${' estado-orden-' + #strings.toLowerCase(orden.estado.name())}"
             th:text="${orden.estado}">PENDIENTE</span>

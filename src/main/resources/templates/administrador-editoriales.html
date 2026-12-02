@@ -92,7 +92,7 @@
                         Sin especificar
                     </td>
                     <!-- Acciones administrativas de cada editorial. -->
-                    <td>
+                    <td class="acciones-tabla">
 
                         <!-- Acceso al formulario de edición. -->
                         <a class="boton boton-claro"
@@ -106,8 +106,7 @@
                         -->
                         <form th:action="@{/admin/editoriales/{id}/eliminar(id=${editorial.id})}"
                               method="post"
-                              data-confirmar="¿Eliminar esta editorial? Esta acción no se puede deshacer."
-                              style="display: inline;">
+                              data-confirmar="¿Eliminar esta editorial? Esta acción no se puede deshacer.">
 
                             <button class="boton boton-claro"
                                     type="submit">
@@ -121,7 +120,7 @@
 
                 <!-- Mensaje para una lista vacía. -->
                 <tr th:if="${#lists.isEmpty(editoriales)}">
-                    <td colspan="4">
+                    <td colspan="4" class="tabla-vacia">
                         Todavía no hay editoriales registradas.
                     </td>
                 </tr>

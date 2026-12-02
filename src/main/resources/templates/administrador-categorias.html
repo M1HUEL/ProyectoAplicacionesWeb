@@ -48,7 +48,7 @@
         </p>
 
         <!-- Mensaje cuando no hay registros en MySQL. -->
-        <p th:if="${#lists.isEmpty(categorias)}">
+        <p th:if="${#lists.isEmpty(categorias)}" class="tabla-vacia">
             No hay categorías registradas.
         </p>
 
@@ -71,16 +71,19 @@
                     <td th:text="${categoria.id}">1</td>
                     <td th:text="${categoria.nombre}">Fantasía</td>
                     <td>
-                        <span th:text="${categoria.activo} ? 'Activa' : 'Inactiva'">
+                        <span class="estado-categoria"
+                              th:classappend="${categoria.activo} ? ' estado-activo' : ' estado-inactivo'"
+                              th:text="${categoria.activo} ? 'Activa' : 'Inactiva'">
                             Activa
                         </span>
                     </td>
 
 
-                    <td>
+                    <td class="acciones-tabla">
                         <!-- Acciones disponibles para categorías activas. -->
                         <th:block th:if="${categoria.activo}">
-                            <a th:href="@{/admin/categorias/{id}/editar(id=${categoria.id})}">
+                            <a class="boton boton-claro"
+                               th:href="@{/admin/categorias/{id}/editar(id=${categoria.id})}">
                                 Editar
                             </a>
 

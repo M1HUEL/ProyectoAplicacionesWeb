@@ -305,7 +305,7 @@
             <img th:if="${libroFormulario.portadaUrl != null and !#strings.isEmpty(libroFormulario.portadaUrl)}"
                  th:src="@{${libroFormulario.portadaUrl}}"
                  alt="Portada actual del libro"
-                 style="max-width: 140px; border-radius: 6px;"/>
+                 class="vista-previa-portada"/>
 
             <!--
                 Imagen de portada subida desde el equipo.

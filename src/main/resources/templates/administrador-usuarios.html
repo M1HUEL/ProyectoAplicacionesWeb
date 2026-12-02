@@ -28,7 +28,7 @@
         </p>
 
         <!-- Mensaje cuando no hay registros en MySQL. -->
-        <p th:if="${#lists.isEmpty(usuarios)}">
+        <p th:if="${#lists.isEmpty(usuarios)}" class="tabla-vacia">
             No hay usuarios registrados.
         </p>
 

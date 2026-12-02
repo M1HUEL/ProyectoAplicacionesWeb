@@ -66,7 +66,7 @@
 
         <!-- Mensaje cuando no existen presentaciones comerciales. -->
         <tr th:if="${#lists.isEmpty(libros)}">
-          <td colspan="8">
+          <td colspan="8" class="tabla-vacia">
             No hay libros registrados con formatos comerciales.
           </td>
         </tr>
@@ -113,7 +113,8 @@
               - formatoId: identifica su presentación comercial.
           -->
           <td class="acciones-tabla">
-            <a th:href="@{/admin/libros/{libroId}/formatos/{formatoId}/editar(
+            <a class="boton boton-claro"
+               th:href="@{/admin/libros/{libroId}/formatos/{formatoId}/editar(
             libroId=${libro.libroId},
             formatoId=${libro.formatoId}
         )}">
@@ -124,7 +125,8 @@
                 Ajuste de existencias con motivo.
                 Los formatos digitales no manejan inventario físico.
             -->
-            <a th:if="${libro.formato != 'DIGITAL'}"
+            <a class="boton boton-claro"
+               th:if="${libro.formato != 'DIGITAL'}"
                th:href="@{/admin/inventario/formatos/{formatoId}/ajuste(formatoId=${libro.formatoId})}">
               Ajustar inventario
             </a>

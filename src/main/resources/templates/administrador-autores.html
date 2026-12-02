@@ -75,7 +75,7 @@
     para mantener la tabla adaptable en dispositivos móviles.
 -->
         <div class="tabla-contenedor">
-            <table class="tabla" style="min-width: 0; width: 100%;">
+            <table class="tabla">
                 <thead>
             <tr>
                 <th>ID</th>
@@ -90,7 +90,7 @@
             <tr th:each="autor : ${autores}">
                 <td th:text="${autor.id}">1</td>
                 <td th:text="${autor.nombre}">Bram Stoker</td>
-                <td>
+                <td class="acciones-tabla">
                     <!-- Acceso al formulario de edición. -->
                     <a class="boton boton-claro"
                        th:href="@{/admin/autores/{id}/editar(id=${autor.id})}">
@@ -100,8 +100,7 @@
                     <!-- Eliminación protegida mediante POST y CSRF. -->
                     <form th:action="@{/admin/autores/{id}/eliminar(id=${autor.id})}"
                           method="post"
-                          data-confirmar="¿Eliminar este autor? Esta acción no se puede deshacer."
-                          style="display: inline;">
+                          data-confirmar="¿Eliminar este autor? Esta acción no se puede deshacer.">
 
                         <button class="boton boton-claro"
                                 type="submit">
@@ -114,7 +113,7 @@
 
             <!-- Mensaje cuando todavía no existen autores. -->
             <tr th:if="${#lists.isEmpty(autores)}">
-                <td colspan="3">
+                <td colspan="3" class="tabla-vacia">
                     Todavía no hay autores registrados.
                 </td>
             </tr>

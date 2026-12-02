@@ -775,6 +775,23 @@ h3 {
   color: var(--color-acento);
   text-decoration: underline;
 }
+.tabla-vacia {
+  padding: 20px 14px;
+  color: var(--color-secundario);
+  font-style: italic;
+  text-align: center;
+}
+.estado-categoria {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.estado-activo {
+  color: var(--color-exito);
+}
+.estado-inactivo {
+  color: var(--color-error);
+}
 
 .sr-only {
   position: absolute;
@@ -1003,6 +1020,16 @@ select.campo-formulario {
 }
 .acciones-tabla .boton {
   padding: 8px 14px;
+}
+.acciones-tabla form {
+  margin: 0;
+}
+.pedido-estado {
+  margin: 1rem 0;
+}
+.vista-previa-portada {
+  max-width: 140px;
+  border-radius: 6px;
 }
 .pildora-final {
   font-size: 0.75rem;

@@ -29,8 +29,8 @@
 <!-- Contenido principal del registro administrativo de editoriales. -->
 <main class="admin-contenido">
 
-    <section class="panel registro">
-
+    <div class="encabezado-pagina">
+        <p class="sobretitulo">Administración del catálogo</p>
         <!-- Título según la operación administrativa. -->
         <h1 th:text="${editorial != null}
         ? 'Editar editorial'
@@ -44,6 +44,9 @@
         : 'Ingresa los datos de la editorial que deseas incorporar al catálogo.'">
             Ingresa los datos de la editorial.
         </p>
+    </div>
+
+    <section class="panel">
 
         <!--
             Espacio para los mensajes de validación que

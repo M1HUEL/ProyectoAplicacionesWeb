@@ -12,8 +12,13 @@
 <th:block th:replace="~{fragments/admin-sidebar :: sidebar('libros')}"></th:block>
 
 <main class="admin-contenido">
-    <section class="panel registro">
+    <div class="encabezado-pagina">
+        <p class="sobretitulo">Administración del catálogo</p>
         <h1>Agregar/Editar libro</h1>
+        <p>Registra o actualiza los datos del libro y sus formatos.</p>
+    </div>
+
+    <section class="panel">
 
         <!--
             Muestra los errores de validación enviados

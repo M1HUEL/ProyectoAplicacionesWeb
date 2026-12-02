@@ -24,16 +24,18 @@
 <!-- Contenido principal del registro administrativo de autores. -->
 <main class="admin-contenido">
 
-    <section class="panel registro">
-
+    <div class="encabezado-pagina">
+        <p class="sobretitulo">Administración del catálogo</p>
         <h1 th:text="${autor != null} ? 'Editar autor' : 'Registrar autor'">
             Registrar autor
         </h1>
-
         <p>
             Ingresa el nombre del autor que deseas
             incorporar al catálogo.
         </p>
+    </div>
+
+    <section class="panel">
 
         <!--
             Muestra los errores de validación enviados por AutorController.

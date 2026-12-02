@@ -81,6 +81,15 @@
             <span>Categorías</span>
         </a>
 
+        <!-- Administración de cuentas. -->
+        <a th:href="@{/admin/usuarios}"
+           class="admin-sidebar-enlace"
+           th:classappend="${activePage == 'usuarios'} ? ' admin-sidebar-activo' : ''"
+           th:attr="aria-current=${activePage == 'usuarios'} ? 'page' : null">
+            <span aria-hidden="true">♙</span>
+            <span>Usuarios</span>
+        </a>
+
     </nav>
 
     <!-- Acciones de la cuenta administrativa. -->

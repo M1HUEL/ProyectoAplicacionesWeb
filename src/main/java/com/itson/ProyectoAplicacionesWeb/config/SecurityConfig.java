@@ -37,7 +37,7 @@ public class SecurityConfig {
                                 "/js/**",
                                 "/error"
                         ).permitAll()
-                        .requestMatchers("/admin/**", "/usuarios/**").hasRole("ADMIN")
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().hasRole("ADMIN")
                 )
                 .formLogin(form -> form

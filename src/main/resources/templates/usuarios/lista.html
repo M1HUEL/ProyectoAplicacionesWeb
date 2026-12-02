@@ -10,18 +10,22 @@
 <body class="admin-layout">
 
 <!-- Navegación administrativa reutilizable. -->
-<th:block th:replace="~{fragments/admin-sidebar :: sidebar('panel')}"></th:block>
+<th:block th:replace="~{fragments/admin-sidebar :: sidebar('usuarios')}"></th:block>
 
 <main class="admin-contenido">
 
     <div class="encabezado-pagina">
-        <p class="sobretitulo">Administración de la cuenta</p>
+        <p class="sobretitulo">Administración de cuentas</p>
         <h1>Usuarios</h1>
         <p>Consulta las cuentas registradas en Librería Raudskinna.</p>
     </div>
 
     <section class="panel">
         <h2>Listado de usuarios</h2>
+
+        <p th:if="${error}" class="mensaje-error" role="alert" th:text="${error}">
+            No se pudo encontrar el usuario solicitado.
+        </p>
 
         <!-- Mensaje cuando no hay registros en MySQL. -->
         <p th:if="${#lists.isEmpty(usuarios)}">
@@ -50,7 +54,8 @@
                     <td th:text="${usuario.correo}">correo@ejemplo.com</td>
                     <td th:text="${usuario.rol}">USER</td>
                     <td>
-                        <a th:href="@{/usuarios/{id}(id=${usuario.id})}">
+                        <a class="enlace-detalle"
+                           th:href="@{/admin/usuarios/{id}(id=${usuario.id})}">
                             Ver detalle
                         </a>
                     </td>

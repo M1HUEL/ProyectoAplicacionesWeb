@@ -10,12 +10,12 @@
 <body class="admin-layout">
 
 <!-- Navegación administrativa reutilizable. -->
-<th:block th:replace="~{fragments/admin-sidebar :: sidebar('panel')}"></th:block>
+<th:block th:replace="~{fragments/admin-sidebar :: sidebar('usuarios')}"></th:block>
 
 <main class="admin-contenido">
 
     <div class="encabezado-pagina">
-        <p class="sobretitulo">Administración de la cuenta</p>
+        <p class="sobretitulo">Administración de cuentas</p>
         <h1>Detalle del usuario</h1>
         <p>Información de la cuenta seleccionada.</p>
     </div>
@@ -47,7 +47,7 @@
         </div>
 
         <a class="boton boton-claro"
-           th:href="@{/usuarios}">
+           th:href="@{/admin/usuarios}">
             Volver al listado
         </a>
     </section>

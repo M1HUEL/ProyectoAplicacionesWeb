@@ -2,26 +2,25 @@ package com.itson.ProyectoAplicacionesWeb.controller;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.itson.ProyectoAplicacionesWeb.model.Usuario;
 import com.itson.ProyectoAplicacionesWeb.service.UsuarioService;
 
 /**
- * Endpoints administrativos para consultar usuarios.
+ * Consulta de cuentas dentro del panel administrativo.
  *
- * Devuelve JSON y no depende de plantillas Thymeleaf.
- * El acceso queda restringido al rol ADMIN tanto por la regla
- * de SecurityConfig como por @PreAuthorize.
+ * Las vistas usuarios/lista y usuarios/detalle muestran únicamente
+ * datos públicos de la cuenta; la contraseña nunca se expone al modelo.
  */
-@RestController
-@RequestMapping("/usuarios")
+@Controller
+@RequestMapping("/admin/usuarios")
 @PreAuthorize("hasRole('ADMIN')")
 public class UsuarioController {
 
@@ -32,31 +31,39 @@ public class UsuarioController {
     }
 
     /**
-     * Lista todas las cuentas registradas.
-     *
-     * GET /usuarios
+     * Muestra el listado de cuentas registradas.
      */
     @GetMapping
-    public List<UsuarioResponse> listar() {
-        return usuarioService.listarTodos()
+    public String listar(Model model) {
+        List<UsuarioResponse> usuarios = usuarioService.listarTodos()
                 .stream()
                 .map(UsuarioResponse::desde)
                 .toList();
+
+        model.addAttribute("usuarios", usuarios);
+        return "usuarios/lista";
     }
 
     /**
-     * Consulta una cuenta por su identificador.
-     *
-     * GET /usuarios/{id}
+     * Muestra el detalle de una cuenta.
      */
     @GetMapping("/{id}")
-    public UsuarioResponse ver(@PathVariable Long id) {
+    public String ver(
+            @PathVariable Long id,
+            Model model,
+            RedirectAttributes redirectAttributes) {
+
         return usuarioService.buscarPorId(id)
                 .map(UsuarioResponse::desde)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "El usuario solicitado no existe."
-                ));
+                .map(usuario -> {
+                    model.addAttribute("usuario", usuario);
+                    return "usuarios/detalle";
+                })
+                .orElseGet(() -> {
+                    redirectAttributes.addFlashAttribute(
+                            "error", "El usuario solicitado no existe.");
+                    return "redirect:/admin/usuarios";
+                });
     }
 
     /**

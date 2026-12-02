@@ -30,20 +30,22 @@
 <main class="admin-contenido">
 
     <div class="encabezado-pagina">
-        <p class="sobretitulo">Administración del catálogo</p>
-        <!-- Título según la operación administrativa. -->
-        <h1 th:text="${editorial != null}
-        ? 'Editar editorial'
-        : 'Registrar editorial'">
-            Registrar editorial
-        </h1>
+        <div class="encabezado-pagina-texto">
+            <p class="sobretitulo">Administración del catálogo</p>
+            <!-- Título según la operación administrativa. -->
+            <h1 th:text="${editorial != null}
+            ? 'Editar editorial'
+            : 'Registrar editorial'">
+                Registrar editorial
+            </h1>
 
-        <!-- Descripción según el formulario utilizado. -->
-        <p th:text="${editorial != null}
-        ? 'Modifica los datos de la editorial seleccionada y guarda los cambios.'
-        : 'Ingresa los datos de la editorial que deseas incorporar al catálogo.'">
-            Ingresa los datos de la editorial.
-        </p>
+            <!-- Descripción según el formulario utilizado. -->
+            <p th:text="${editorial != null}
+            ? 'Modifica los datos de la editorial seleccionada y guarda los cambios.'
+            : 'Ingresa los datos de la editorial que deseas incorporar al catálogo.'">
+                Ingresa los datos de la editorial.
+            </p>
+        </div>
     </div>
 
     <section class="panel">

@@ -14,14 +14,16 @@
 <main class="admin-contenido">
 
     <div class="encabezado-pagina">
-        <p class="sobretitulo">Administración / Libros e inventario</p>
-        <h1>Ajustar inventario</h1>
-        <p th:text="${inventario.formatoLibro.libro.titulo}
-                    + ' · '
-                    + ${inventario.formatoLibro.formato.name() == 'PASTA_DURA' ? 'Pasta dura' :
-                       (inventario.formatoLibro.formato.name() == 'PASTA_BLANDA' ? 'Pasta blanda' : 'Digital')}">
-            Título · Formato
-        </p>
+        <div class="encabezado-pagina-texto">
+            <p class="sobretitulo">Administración / Libros e inventario</p>
+            <h1>Ajustar inventario</h1>
+            <p th:text="${inventario.formatoLibro.libro.titulo}
+                        + ' · '
+                        + ${inventario.formatoLibro.formato.name() == 'PASTA_DURA' ? 'Pasta dura' :
+                           (inventario.formatoLibro.formato.name() == 'PASTA_BLANDA' ? 'Pasta blanda' : 'Digital')}">
+                Título · Formato
+            </p>
+        </div>
     </div>
 
     <!-- Confirmación de un ajuste registrado. -->

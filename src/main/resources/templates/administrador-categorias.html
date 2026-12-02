@@ -15,21 +15,23 @@
 <main class="admin-contenido">
 
     <div class="encabezado-pagina">
-        <p class="sobretitulo">Administración del catálogo</p>
-        <h1>Categorías</h1>
-        <p>Consulta las categorías registradas en la librería.</p>
-    </div>
-
-    <section class="panel">
-        <h2>Listado de categorías</h2>
+        <div class="encabezado-pagina-texto">
+            <p class="sobretitulo">Administración del catálogo</p>
+            <h1>Categorías</h1>
+            <p>Consulta las categorías registradas en la librería.</p>
+        </div>
 
         <!-- Acceso al formulario de registro. -->
-        <p>
+        <div class="acciones">
             <a class="boton boton-primario"
                th:href="@{/admin/categorias/nueva}">
                 Nueva categoría
             </a>
-        </p>
+        </div>
+    </div>
+
+    <section class="panel">
+        <h2>Listado de categorías</h2>
 
         <!-- Confirmación después de una operación exitosa. -->
         <p th:if="${mensaje}"

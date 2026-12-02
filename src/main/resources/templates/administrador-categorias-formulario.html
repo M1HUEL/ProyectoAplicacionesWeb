@@ -17,16 +17,18 @@
 
     <!-- Encabezado del formulario administrativo. -->
     <div class="encabezado-pagina">
-        <p class="sobretitulo">Administración del catálogo</p>
-        <h1 th:text="${categoria != null} ? 'Editar categoría' : 'Nueva categoría'">
-            Nueva categoría
-        </h1>
+        <div class="encabezado-pagina-texto">
+            <p class="sobretitulo">Administración del catálogo</p>
+            <h1 th:text="${categoria != null} ? 'Editar categoría' : 'Nueva categoría'">
+                Nueva categoría
+            </h1>
 
-        <p th:text="${categoria != null}
-        ? 'Modifica los datos de la categoría seleccionada.'
-        : 'Registra una categoría para clasificar los libros.'">
-            Registra una categoría para clasificar los libros.
-        </p>
+            <p th:text="${categoria != null}
+            ? 'Modifica los datos de la categoría seleccionada.'
+            : 'Registra una categoría para clasificar los libros.'">
+                Registra una categoría para clasificar los libros.
+            </p>
+        </div>
     </div>
 
     <section class="panel">

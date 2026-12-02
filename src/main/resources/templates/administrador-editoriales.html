@@ -21,9 +21,19 @@
 <main class="admin-contenido">
 
     <div class="encabezado-pagina">
-        <p class="sobretitulo">Administración del catálogo</p>
-        <h1>Editoriales</h1>
-        <p>Consulta las editoriales registradas en Librería Raudskinna.</p>
+        <div class="encabezado-pagina-texto">
+            <p class="sobretitulo">Administración del catálogo</p>
+            <h1>Editoriales</h1>
+            <p>Consulta las editoriales registradas en Librería Raudskinna.</p>
+        </div>
+
+        <!-- Acceso al formulario de registro de editoriales. -->
+        <div class="acciones">
+            <a class="boton boton-primario"
+               th:href="@{/admin/editoriales/nueva}">
+                Agregar editorial
+            </a>
+        </div>
     </div>
 
     <section class="panel">
@@ -48,14 +58,6 @@
            class="mensaje-error"
            role="alert">
         </p>
-
-        <!--
-            Acceso al formulario de registro de editoriales.
-        -->
-        <a class="boton boton-primario"
-           th:href="@{/admin/editoriales/nueva}">
-            Agregar editorial
-        </a>
 
         <!--
             Las editoriales son proporcionadas por EditorialController,

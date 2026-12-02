@@ -26,9 +26,19 @@
 <main class="admin-contenido">
 
     <div class="encabezado-pagina">
-        <p class="sobretitulo">Administración del catálogo</p>
-        <h1>Autores</h1>
-        <p>Consulta los autores registrados en Librería Raudskinna.</p>
+        <div class="encabezado-pagina-texto">
+            <p class="sobretitulo">Administración del catálogo</p>
+            <h1>Autores</h1>
+            <p>Consulta los autores registrados en Librería Raudskinna.</p>
+        </div>
+
+        <!-- Acceso al formulario para registrar nuevos autores. -->
+        <div class="acciones">
+            <a class="boton boton-primario"
+               th:href="@{/admin/autores/nuevo}">
+                Agregar autor
+            </a>
+        </div>
     </div>
 
     <section class="panel">
@@ -57,14 +67,6 @@
            role="alert">
         </p>
 
-
-        <!--
-            Acceso al formulario para registrar nuevos autores.
-        -->
-        <a class="boton boton-primario"
-           th:href="@{/admin/autores/nuevo}">
-            Agregar autor
-        </a>
 
         <!--
             La lista proviene de AutorController,

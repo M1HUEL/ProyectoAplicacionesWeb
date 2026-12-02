@@ -30,6 +30,64 @@
     El periodo indicado no es válido.
   </p>
 
+  <!-- Accesos directos a los módulos del panel. -->
+  <section class="admin-accesos" aria-labelledby="titulo-accesos">
+    <div class="encabezado-panel">
+      <h2 id="titulo-accesos">Accesos rápidos</h2>
+      <p>Entra directamente al módulo que necesitas administrar.</p>
+    </div>
+
+    <div class="admin-accesos-grid">
+      <a class="admin-acceso" th:href="@{/admin/libros}">
+        <span class="admin-acceso-icono" aria-hidden="true">▤</span>
+        <span class="admin-acceso-texto">
+          <strong>Libros e inventario</strong>
+          <small>Catálogo, precios y existencias</small>
+        </span>
+      </a>
+
+      <a class="admin-acceso" th:href="@{/admin/ordenes}">
+        <span class="admin-acceso-icono" aria-hidden="true">▧</span>
+        <span class="admin-acceso-texto">
+          <strong>Órdenes</strong>
+          <small>Pedidos y cambios de estado</small>
+        </span>
+      </a>
+
+      <a class="admin-acceso" th:href="@{/admin/autores}">
+        <span class="admin-acceso-icono" aria-hidden="true">♙</span>
+        <span class="admin-acceso-texto">
+          <strong>Autores</strong>
+          <small>Registro y edición de autores</small>
+        </span>
+      </a>
+
+      <a class="admin-acceso" th:href="@{/admin/editoriales}">
+        <span class="admin-acceso-icono" aria-hidden="true">▥</span>
+        <span class="admin-acceso-texto">
+          <strong>Editoriales</strong>
+          <small>Catálogo de editoriales</small>
+        </span>
+      </a>
+
+      <a class="admin-acceso" th:href="@{/admin/categorias}">
+        <span class="admin-acceso-icono" aria-hidden="true">▧</span>
+        <span class="admin-acceso-texto">
+          <strong>Categorías</strong>
+          <small>Clasificación del catálogo</small>
+        </span>
+      </a>
+
+      <a class="admin-acceso" th:href="@{/admin/usuarios}">
+        <span class="admin-acceso-icono" aria-hidden="true">♙</span>
+        <span class="admin-acceso-texto">
+          <strong>Usuarios</strong>
+          <small>Consulta de cuentas registradas</small>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <!--
     Indicadores consultados desde MySQL mediante DashboardService.
     Los datos de "hoy", pendientes y stock bajo no dependen del periodo.
@@ -134,7 +192,7 @@
         </thead>
         <tbody>
         <tr th:if="${#lists.isEmpty(resumen.masVendidos)}">
-          <td colspan="3">No hay ventas en el periodo seleccionado.</td>
+          <td colspan="3" class="tabla-vacia">No hay ventas en el periodo seleccionado.</td>
         </tr>
         <tr th:each="p, fila : ${resumen.masVendidos}">
           <td th:text="${fila.count}">1</td>
@@ -167,7 +225,7 @@
         </thead>
         <tbody>
         <tr th:if="${#lists.isEmpty(resumen.stockBajo)}">
-          <td colspan="5">Ningún libro visible está por debajo de su stock mínimo.</td>
+          <td colspan="5" class="tabla-vacia">Ningún libro visible está por debajo de su stock mínimo.</td>
         </tr>
         <tr th:each="s : ${resumen.stockBajo}">
           <td th:text="${s.titulo}">Título</td>
@@ -175,7 +233,8 @@
           <td th:text="${s.cantidad}">0</td>
           <td th:text="${s.stockMinimo}">0</td>
           <td class="acciones-tabla">
-            <a th:href="@{/admin/inventario/formatos/{formatoId}/ajuste(formatoId=${s.formatoId})}">
+            <a class="boton boton-claro"
+               th:href="@{/admin/inventario/formatos/{formatoId}/ajuste(formatoId=${s.formatoId})}">
               Ajustar inventario
             </a>
           </td>

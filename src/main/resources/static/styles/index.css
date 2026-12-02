@@ -1863,3 +1863,137 @@ main.contenedor:has(.detalle) {
 .menu-logout:hover {
   text-decoration: underline;
 }
+
+/* =========================================================
+   RAUDSKINNA - MEJORAS VISUALES DEL PANEL ADMINISTRATIVO
+   ========================================================= */
+
+/* Mantiene la navegación visible mientras se desplaza el contenido. */
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--carbon-900);
+}
+
+.admin-sidebar-marca {
+  font-family: var(--fuente-serif);
+}
+
+.admin-sidebar-enlace {
+  transition: background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.admin-sidebar-enlace:hover,
+.admin-sidebar-enlace:focus-visible {
+  transform: translateX(2px);
+}
+
+.admin-sidebar-activo {
+  background: var(--madera-700);
+  box-shadow: inset 3px 0 0 var(--dorado-500);
+}
+
+/* Fondo cálido y consistente con la paleta de la librería. */
+.admin-contenido {
+  background:
+    radial-gradient(
+      circle at top right,
+      color-mix(in srgb, var(--dorado-500) 8%, transparent),
+      transparent 40%
+    ),
+    var(--color-fondo);
+}
+
+.admin-contenido .encabezado-pagina {
+  margin-top: 0;
+}
+
+.admin-contenido .encabezado-pagina h1 {
+  font-size: clamp(2rem, 3vw, 2.6rem);
+}
+
+.admin-contenido > .panel,
+.admin-contenido > .tabla-contenedor {
+  max-width: 1280px;
+}
+
+.admin-contenido > .panel {
+  margin-top: 28px;
+  box-shadow: 0 10px 28px
+    color-mix(in srgb, var(--color-texto) 7%, transparent);
+}
+
+.panel .tabla-contenedor {
+  margin: 20px 0 0;
+}
+
+.tabla tbody tr {
+  transition: background-color 0.18s ease;
+}
+
+.tabla tbody tr:hover td {
+  background: color-mix(in srgb, var(--dorado-500) 7%, transparent);
+}
+
+.acciones-tabla {
+  min-width: 190px;
+}
+
+.formulario-admin .fila-formulario {
+  gap: 1.25rem;
+}
+
+.formulario-admin .acciones-formulario {
+  padding-top: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    overflow-y: visible;
+  }
+
+  .admin-sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-sidebar-enlace {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .admin-sidebar-pie {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .admin-sidebar-logout {
+    flex: 0 0 auto;
+  }
+
+  .admin-contenido > .panel {
+    margin-top: 20px;
+    padding: 16px;
+  }
+
+  .admin-contenido .encabezado-pagina h1 {
+    font-size: 1.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-sidebar-nav {
+    grid-template-columns: 1fr;
+  }
+}

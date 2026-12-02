@@ -15,7 +15,7 @@ import org.springframework.test.context.ActiveProfiles;
  */
 @SpringBootTest
 @ActiveProfiles("integrationtest")
-class ProyectoAplicacionesWebApplicationTests {
+class ApplicationTests {
 
 	/**
 	 * Comprueba que el contexto de Spring Boot pueda

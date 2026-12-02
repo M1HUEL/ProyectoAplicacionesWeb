@@ -46,7 +46,7 @@ public class CategoriaController {
                 categoriaService.listarTodas()
         );
 
-        return "admin/categorias";
+        return "administrador-categorias";
     }
 
     /**
@@ -65,7 +65,7 @@ public class CategoriaController {
                 categoriaService.buscarPorId(id)
         );
 
-        return "admin/categoria-formulario";
+        return "administrador-categorias-formulario";
     }
 
     /**
@@ -73,7 +73,7 @@ public class CategoriaController {
      */
     @GetMapping("/nueva")
     public String mostrarFormularioRegistro() {
-        return "admin/categoria-formulario";
+        return "administrador-categorias-formulario";
     }
 
     /**

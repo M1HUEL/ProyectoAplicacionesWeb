@@ -47,6 +47,6 @@ public class PanelAdministrativoController {
 
         model.addAttribute("resumen", resumen);
 
-        return "panel-administrativo";
+        return "administrador-panel";
     }
 }

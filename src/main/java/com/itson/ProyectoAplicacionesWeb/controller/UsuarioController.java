@@ -16,7 +16,7 @@ import com.itson.ProyectoAplicacionesWeb.service.UsuarioService;
 /**
  * Consulta de cuentas dentro del panel administrativo.
  *
- * Las vistas usuarios/lista y usuarios/detalle muestran únicamente
+ * Las vistas administrador-usuarios y administrador-usuarios-detalle muestran únicamente
  * datos públicos de la cuenta; la contraseña nunca se expone al modelo.
  */
 @Controller
@@ -41,7 +41,7 @@ public class UsuarioController {
                 .toList();
 
         model.addAttribute("usuarios", usuarios);
-        return "usuarios/lista";
+        return "administrador-usuarios";
     }
 
     /**
@@ -57,7 +57,7 @@ public class UsuarioController {
                 .map(UsuarioResponse::desde)
                 .map(usuario -> {
                     model.addAttribute("usuario", usuario);
-                    return "usuarios/detalle";
+                    return "administrador-usuarios-detalle";
                 })
                 .orElseGet(() -> {
                     redirectAttributes.addFlashAttribute(

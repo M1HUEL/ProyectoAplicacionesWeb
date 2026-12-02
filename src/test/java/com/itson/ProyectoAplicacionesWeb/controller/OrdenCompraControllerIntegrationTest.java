@@ -109,7 +109,7 @@ class OrdenCompraControllerIntegrationTest {
                                 .with(user(ADMIN).roles("ADMIN"))
                 )
                 .andExpect(status().isOk())
-                .andExpect(view().name("detalle-pedido"))
+                .andExpect(view().name("administrador-ordenes-detalle"))
                 .andExpect(model().attribute("orden", orden))
                 .andExpect(model().attribute("pago", pago))
                 .andExpect(content().string(
@@ -180,7 +180,7 @@ class OrdenCompraControllerIntegrationTest {
                                 .with(user(ADMIN).roles("ADMIN"))
                 )
                 .andExpect(status().isOk())
-                .andExpect(view().name("detalle-pedido"))
+                .andExpect(view().name("administrador-ordenes-detalle"))
                 .andExpect(content().string(
                         containsString("Datos de entrega")
                 ))
@@ -231,7 +231,7 @@ class OrdenCompraControllerIntegrationTest {
                                 .with(user(ADMIN).roles("ADMIN"))
                 )
                 .andExpect(status().isOk())
-                .andExpect(view().name("detalle-pedido"))
+                .andExpect(view().name("administrador-ordenes-detalle"))
                 .andExpect(content().string(
                         containsString("DIGITAL")
                 ))

@@ -89,7 +89,7 @@ public class OrdenCompraController {
                         .orElse(null)
         );
 
-        return "detalle-pedido";
+        return "administrador-ordenes-detalle";
     }
 
     @PostMapping("/{ordenId}/estado")

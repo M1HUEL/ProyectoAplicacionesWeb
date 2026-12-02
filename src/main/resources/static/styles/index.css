@@ -1152,6 +1152,54 @@ select.campo-formulario {
 }
 
 /* =========================================================
+   RAUDSKINNA - ACCESO AL PANEL ADMINISTRATIVO
+   ========================================================= */
+
+body.admin-login-body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--color-fondo);
+}
+
+.admin-login-contenedor {
+  width: min(100%, 440px);
+}
+
+.admin-login-panel {
+  padding: 36px;
+}
+
+.admin-login-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: var(--color-primario);
+  font-family: var(--fuente-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.admin-login-descripcion {
+  margin: 8px 0 24px;
+  color: var(--color-secundario);
+}
+
+.admin-login-panel .grupo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-login-panel .acciones-formulario {
+  display: flex;
+  margin-top: 24px;
+}
+
+/* =========================================================
    RAUDSKINNA - DISTRIBUCIÓN DEL PANEL ADMINISTRATIVO
    ========================================================= */
 

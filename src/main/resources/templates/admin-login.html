@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acceso administrativo · Librería Raudskinna</title>
+  <link rel="stylesheet" th:href="@{/styles/index.css}" />
+</head>
+
+<body class="admin-login-body">
+
+<main class="admin-login-contenedor">
+  <section class="panel admin-login-panel" aria-labelledby="titulo-login">
+
+    <div class="admin-login-marca">
+      <span class="admin-sidebar-icono" aria-hidden="true">▣</span>
+      <span>Raudskinna</span>
+    </div>
+
+    <p class="sobretitulo">Panel administrativo</p>
+    <h1 id="titulo-login">Iniciar sesión</h1>
+    <p class="admin-login-descripcion">
+      Ingresa con una cuenta con rol administrador.
+    </p>
+
+    <p th:if="${param.error}"
+       class="mensaje-error"
+       role="alert">
+      Correo o contraseña incorrectos.
+    </p>
+
+    <p th:if="${param.logout}"
+       class="mensaje-exito"
+       role="status">
+      Cerraste sesión correctamente.
+    </p>
+
+    <!--
+      Spring Security procesa este formulario en /admin/login.
+      El token CSRF se agrega automáticamente con Thymeleaf.
+    -->
+    <form th:action="@{/admin/login}" method="post" class="formulario">
+
+      <div class="grupo-formulario">
+        <label for="correo">Correo electrónico</label>
+        <input class="campo campo-formulario"
+               id="correo"
+               name="correo"
+               type="email"
+               autocomplete="username"
+               required />
+      </div>
+
+      <div class="grupo-formulario">
+        <label for="contrasena">Contraseña</label>
+        <input class="campo campo-formulario"
+               id="contrasena"
+               name="contrasena"
+               type="password"
+               autocomplete="current-password"
+               required />
+      </div>
+
+      <div class="acciones-formulario">
+        <button class="boton boton-primario" type="submit">
+          Ingresar al panel
+        </button>
+      </div>
+
+    </form>
+  </section>
+</main>
+
+</body>
+</html>

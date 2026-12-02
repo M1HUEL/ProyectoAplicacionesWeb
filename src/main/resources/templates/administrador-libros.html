@@ -134,7 +134,8 @@
                 POST con token CSRF incorporado por Thymeleaf.
             -->
             <form th:action="@{/admin/libros/{libroId}/activo(libroId=${libro.libroId})}"
-                  method="post">
+                  method="post"
+                  data-confirmar="¿Cambiar la visibilidad de este libro en el catálogo?">
               <input type="hidden" name="activo" th:value="${!libro.activo}"/>
               <button type="submit" class="boton boton-claro"
                       th:text="${libro.activo ? 'Ocultar' : 'Mostrar'}">

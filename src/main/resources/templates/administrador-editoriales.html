@@ -106,6 +106,7 @@
                         -->
                         <form th:action="@{/admin/editoriales/{id}/eliminar(id=${editorial.id})}"
                               method="post"
+                              data-confirmar="¿Eliminar esta editorial? Esta acción no se puede deshacer."
                               style="display: inline;">
 
                             <button class="boton boton-claro"

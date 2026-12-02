@@ -86,7 +86,8 @@
 
                             <!-- Baja lógica mediante POST, protegida por CSRF. -->
                             <form th:action="@{/admin/categorias/{id}/desactivar(id=${categoria.id})}"
-                                  method="post">
+                                  method="post"
+                                  data-confirmar="¿Desactivar esta categoría? Dejará de estar disponible para clasificar libros.">
 
                                 <!--
                                 Desactiva una categoría mediante POST.

@@ -123,7 +123,8 @@
                         -->
                         <form th:if="${orden.estado.name() == 'PENDIENTE'}"
                               th:action="@{/admin/ordenes/{id}/estado(id=${orden.id})}"
-                              method="post">
+                              method="post"
+                              data-confirmar="¿Marcar esta orden como procesando?">
 
                             <input type="hidden"
                                    name="nuevoEstado"
@@ -138,7 +139,8 @@
                         <!-- Una orden en procesamiento puede marcarse como enviada. -->
                         <form th:if="${orden.estado.name() == 'PROCESANDO'}"
                               th:action="@{/admin/ordenes/{id}/estado(id=${orden.id})}"
-                              method="post">
+                              method="post"
+                              data-confirmar="¿Marcar esta orden como enviada?">
 
                             <input type="hidden"
                                    name="nuevoEstado"
@@ -157,7 +159,8 @@
                         <form th:if="${orden.estado.name() == 'PENDIENTE'
               or orden.estado.name() == 'PROCESANDO'}"
                               th:action="@{/admin/ordenes/{id}/estado(id=${orden.id})}"
-                              method="post">
+                              method="post"
+                              data-confirmar="¿Cancelar esta orden? Esta acción no se puede deshacer.">
 
                             <input type="hidden"
                                    name="nuevoEstado"
@@ -174,7 +177,8 @@
                         -->
                         <form th:if="${orden.estado.name() == 'ENVIADO'}"
                               th:action="@{/admin/ordenes/{id}/estado(id=${orden.id})}"
-                              method="post">
+                              method="post"
+                              data-confirmar="¿Marcar esta orden como entregada?">
 
                             <input type="hidden"
                                    name="nuevoEstado"

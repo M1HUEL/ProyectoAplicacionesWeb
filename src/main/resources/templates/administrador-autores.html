@@ -100,6 +100,7 @@
                     <!-- Eliminación protegida mediante POST y CSRF. -->
                     <form th:action="@{/admin/autores/{id}/eliminar(id=${autor.id})}"
                           method="post"
+                          data-confirmar="¿Eliminar este autor? Esta acción no se puede deshacer."
                           style="display: inline;">
 
                         <button class="boton boton-claro"

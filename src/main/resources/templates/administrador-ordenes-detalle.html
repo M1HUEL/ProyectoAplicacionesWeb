@@ -13,7 +13,6 @@
 <main class="admin-contenido">
   <div class="encabezado-pagina">
     <div class="encabezado-pagina-texto">
-      <p class="sobretitulo">Administración / Órdenes</p>
       <h1 th:text="'Orden #' + ${orden.id}">Orden #00000</h1>
       <p class="pedido-fecha" th:text="${#temporals.format(orden.fecha, 'dd/MM/yyyy HH:mm')}">01/01/2026 00:00</p>
     </div>

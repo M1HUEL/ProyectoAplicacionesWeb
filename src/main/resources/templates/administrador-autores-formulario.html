@@ -26,7 +26,6 @@
 
     <div class="encabezado-pagina">
         <div class="encabezado-pagina-texto">
-            <p class="sobretitulo">Administración del catálogo</p>
             <h1 th:text="${autor != null} ? 'Editar autor' : 'Registrar autor'">
                 Registrar autor
             </h1>
@@ -37,7 +36,7 @@
         </div>
     </div>
 
-    <section class="panel">
+    <section class="panel panel-estrecho">
 
         <!--
             Muestra los errores de validación enviados por AutorController.

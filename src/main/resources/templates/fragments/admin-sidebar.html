@@ -18,8 +18,7 @@
     <!-- Identidad del área de administración. -->
     <div class="admin-sidebar-encabezado">
         <a class="admin-sidebar-marca" th:href="@{/admin}">
-            <span class="admin-sidebar-icono" aria-hidden="true">▣</span>
-            <span>Raudskinna</span>
+            Raudskinna
         </a>
 
         <p class="admin-sidebar-subtitulo">
@@ -34,24 +33,21 @@
            class="admin-sidebar-enlace"
            th:classappend="${activePage == 'panel'} ? ' admin-sidebar-activo' : ''"
            th:attr="aria-current=${activePage == 'panel'} ? 'page' : null">
-            <span aria-hidden="true">▦</span>
-            <span>Panel principal</span>
+            Panel principal
         </a>
 
         <a th:href="@{/admin/libros}"
            class="admin-sidebar-enlace"
            th:classappend="${activePage == 'libros'} ? ' admin-sidebar-activo' : ''"
            th:attr="aria-current=${activePage == 'libros'} ? 'page' : null">
-            <span aria-hidden="true">▤</span>
-            <span>Libros e inventario</span>
+            Libros e inventario
         </a>
 
         <a th:href="@{/admin/ordenes}"
            class="admin-sidebar-enlace"
            th:classappend="${activePage == 'ordenes'} ? ' admin-sidebar-activo' : ''"
            th:attr="aria-current=${activePage == 'ordenes'} ? 'page' : null">
-            <span aria-hidden="true">▧</span>
-            <span>Órdenes</span>
+            Órdenes
         </a>
 
         <!-- Administración del catálogo: autores. -->
@@ -59,8 +55,7 @@
            class="admin-sidebar-enlace"
            th:classappend="${activePage == 'autores'} ? ' admin-sidebar-activo' : ''"
            th:attr="aria-current=${activePage == 'autores'} ? 'page' : null">
-            <span aria-hidden="true">♙</span>
-            <span>Autores</span>
+            Autores
         </a>
 
         <!-- Administración del catálogo: editoriales. -->
@@ -68,8 +63,7 @@
            class="admin-sidebar-enlace"
            th:classappend="${activePage == 'editoriales'} ? ' admin-sidebar-activo' : ''"
            th:attr="aria-current=${activePage == 'editoriales'} ? 'page' : null">
-            <span aria-hidden="true">▥</span>
-            <span>Editoriales</span>
+            Editoriales
         </a>
 
         <!-- Administración del catálogo: categorías. -->
@@ -77,8 +71,7 @@
            class="admin-sidebar-enlace"
            th:classappend="${activePage == 'categorias'} ? ' admin-sidebar-activo' : ''"
            th:attr="aria-current=${activePage == 'categorias'} ? 'page' : null">
-            <span aria-hidden="true">▧</span>
-            <span>Categorías</span>
+            Categorías
         </a>
 
         <!-- Administración de cuentas. -->
@@ -86,8 +79,7 @@
            class="admin-sidebar-enlace"
            th:classappend="${activePage == 'usuarios'} ? ' admin-sidebar-activo' : ''"
            th:attr="aria-current=${activePage == 'usuarios'} ? 'page' : null">
-            <span aria-hidden="true">♙</span>
-            <span>Usuarios</span>
+            Usuarios
         </a>
 
     </nav>
@@ -104,8 +96,7 @@
               class="admin-sidebar-logout">
 
             <button type="submit" class="admin-sidebar-enlace">
-                <span aria-hidden="true">⇥</span>
-                <span>Cerrar sesión</span>
+                Cerrar sesión
             </button>
 
         </form>

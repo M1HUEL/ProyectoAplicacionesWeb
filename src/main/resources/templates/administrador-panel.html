@@ -18,7 +18,6 @@
 
   <div class="encabezado-pagina">
     <div class="encabezado-pagina-texto">
-      <p class="sobretitulo">Panel administrativo</p>
       <h1>Gestión de la librería</h1>
       <p>Resumen del negocio y accesos a los módulos de administración.</p>
     </div>
@@ -31,64 +30,6 @@
      role="alert">
     El periodo indicado no es válido.
   </p>
-
-  <!-- Accesos directos a los módulos del panel. -->
-  <section class="admin-accesos" aria-labelledby="titulo-accesos">
-    <div class="encabezado-panel">
-      <h2 id="titulo-accesos">Accesos rápidos</h2>
-      <p>Entra directamente al módulo que necesitas administrar.</p>
-    </div>
-
-    <div class="admin-accesos-grid">
-      <a class="admin-acceso" th:href="@{/admin/libros}">
-        <span class="admin-acceso-icono" aria-hidden="true">▤</span>
-        <span class="admin-acceso-texto">
-          <strong>Libros e inventario</strong>
-          <small>Catálogo, precios y existencias</small>
-        </span>
-      </a>
-
-      <a class="admin-acceso" th:href="@{/admin/ordenes}">
-        <span class="admin-acceso-icono" aria-hidden="true">▧</span>
-        <span class="admin-acceso-texto">
-          <strong>Órdenes</strong>
-          <small>Pedidos y cambios de estado</small>
-        </span>
-      </a>
-
-      <a class="admin-acceso" th:href="@{/admin/autores}">
-        <span class="admin-acceso-icono" aria-hidden="true">♙</span>
-        <span class="admin-acceso-texto">
-          <strong>Autores</strong>
-          <small>Registro y edición de autores</small>
-        </span>
-      </a>
-
-      <a class="admin-acceso" th:href="@{/admin/editoriales}">
-        <span class="admin-acceso-icono" aria-hidden="true">▥</span>
-        <span class="admin-acceso-texto">
-          <strong>Editoriales</strong>
-          <small>Catálogo de editoriales</small>
-        </span>
-      </a>
-
-      <a class="admin-acceso" th:href="@{/admin/categorias}">
-        <span class="admin-acceso-icono" aria-hidden="true">▧</span>
-        <span class="admin-acceso-texto">
-          <strong>Categorías</strong>
-          <small>Clasificación del catálogo</small>
-        </span>
-      </a>
-
-      <a class="admin-acceso" th:href="@{/admin/usuarios}">
-        <span class="admin-acceso-icono" aria-hidden="true">♙</span>
-        <span class="admin-acceso-texto">
-          <strong>Usuarios</strong>
-          <small>Consulta de cuentas registradas</small>
-        </span>
-      </a>
-    </div>
-  </section>
 
   <!--
     Indicadores consultados desde MySQL mediante DashboardService.

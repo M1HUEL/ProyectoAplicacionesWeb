@@ -1184,8 +1184,8 @@ select.campo-formulario {
   cursor: pointer;
 }
 
-.admin-sidebar-enlace:hover,
-.admin-sidebar-enlace:focus-visible {
+.admin-sidebar-enlace:not(.admin-sidebar-activo):hover,
+.admin-sidebar-enlace:not(.admin-sidebar-activo):focus-visible {
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }
@@ -1937,8 +1937,8 @@ main.contenedor:has(.detalle) {
     transform 0.18s ease;
 }
 
-.admin-sidebar-enlace:hover,
-.admin-sidebar-enlace:focus-visible {
+.admin-sidebar-enlace:not(.admin-sidebar-activo):hover,
+.admin-sidebar-enlace:not(.admin-sidebar-activo):focus-visible {
   transform: translateX(2px);
 }
 

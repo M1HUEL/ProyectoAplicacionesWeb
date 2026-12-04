@@ -82,19 +82,18 @@ Java 21, Spring Boot 4, Spring Security con JWT, Spring Data JPA, Hibernate, MyS
 ├── pom.xml, mvnw, mvnw.cmd
 ├── Postman/                         colección y entorno de la API
 └── src/
-    ├── main/
-    │   ├── java/com/itson/ProyectoAplicacionesWeb/
-    │   │   ├── config/              seguridad e inicializadores
-    │   │   ├── controller/          vistas del panel, /admin/** y API /api/**
-    │   │   ├── dto/                 contratos de entrada y salida
-    │   │   ├── exception/           manejo de errores
-    │   │   ├── model/               entidades JPA
-    │   │   ├── repository/          persistencia
-    │   │   ├── service/             reglas de negocio
-    │   │   └── storage/             almacenamiento local y Cloudinary
-    │   └── resources/
-    │       ├── templates/           vistas Thymeleaf del panel administrativo
-    │       ├── static/              estilos, scripts e imágenes del panel
-    │       └── application.properties
-    └── test/java/...                pruebas automatizadas
+    └── main/
+        ├── java/com/itson/ProyectoAplicacionesWeb/
+        │   ├── config/              seguridad e inicializadores
+        │   ├── controller/          vistas del panel, /admin/** y API /api/**
+        │   ├── dto/                 contratos de entrada y salida
+        │   ├── exception/           manejo de errores
+        │   ├── model/               entidades JPA
+        │   ├── repository/          persistencia
+        │   ├── service/             reglas de negocio
+        │   └── storage/             almacenamiento local y Cloudinary
+        └── resources/
+            ├── templates/           vistas Thymeleaf del panel administrativo
+            ├── static/              estilos, scripts e imágenes del panel
+            └── application.properties
 ```

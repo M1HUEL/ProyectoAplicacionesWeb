@@ -1,6 +1,13 @@
-# Librería Raudskinna — Backend
+# Librería Raudskinna — Panel administrativo
 
-API REST con Spring Boot, JWT y MySQL. Incluye el panel administrativo; el storefront está en el repositorio `ecommerce-libros-frontend`.
+Este repositorio **no es únicamente un backend**. Es una aplicación full stack que integra, en un mismo proyecto, el backend y el frontend del **panel administrativo** de la Librería Raudskinna.
+
+- El **backend** está construido con Spring Boot, Spring Security, JWT, Spring Data JPA e Hibernate sobre MySQL.
+- El **frontend del panel** se renderiza del lado del servidor con Thymeleaf, usando CSS y JavaScript propios servidos por la misma aplicación.
+- La **API REST** bajo `/api/**` queda disponible para el storefront público, que vive en el repositorio separado `ecommerce-libros-frontend`.
+- El **panel administrativo** bajo `/admin/**` está protegido con autenticación y permite gestionar libros, autores, editoriales, categorías, inventario, órdenes y usuarios.
+
+En resumen: este proyecto contiene el panel administrativo completo (backend + frontend), además de la API que consume la tienda.
 
 ## Requisitos previos para la instalación
 
@@ -30,9 +37,9 @@ API REST con Spring Boot, JWT y MySQL. Incluye el panel administrativo; el store
 
 3. Hibernate crea y actualiza las tablas automáticamente (`spring.jpa.hibernate.ddl-auto=update`).
 
-## Instrucciones para ejecutar el backend y el frontend
+## Instrucciones para ejecutar la aplicación
 
-Backend, desde la raíz de este repositorio:
+La misma aplicación sirve el backend, la API y el frontend del panel administrativo. Desde la raíz de este repositorio:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -42,12 +49,12 @@ Backend, desde la raíz de este repositorio:
 bash ./mvnw spring-boot:run
 ```
 
-URLs del backend:
+URLs de la aplicación:
 
+- Panel administrativo (frontend + backend): `http://localhost:8080/admin/login`
 - API REST: `http://localhost:8080/api/**`
-- Panel administrativo: `http://localhost:8080/admin/login`
 
-Frontend: repositorio `ecommerce-libros-frontend`, servido con Live Server en `http://localhost:5500`.
+El storefront es un proyecto aparte: `ecommerce-libros-frontend`, servido con Live Server en `http://localhost:5500`. Ese frontend consume la API REST de esta aplicación.
 
 Pruebas automatizadas:
 
@@ -78,7 +85,7 @@ Java 21, Spring Boot 4, Spring Security con JWT, Spring Data JPA, Hibernate, MyS
     ├── main/
     │   ├── java/com/itson/ProyectoAplicacionesWeb/
     │   │   ├── config/              seguridad e inicializadores
-    │   │   ├── controller/          vistas, /admin/** y API /api/**
+    │   │   ├── controller/          vistas del panel, /admin/** y API /api/**
     │   │   ├── dto/                 contratos de entrada y salida
     │   │   ├── exception/           manejo de errores
     │   │   ├── model/               entidades JPA
@@ -86,8 +93,8 @@ Java 21, Spring Boot 4, Spring Security con JWT, Spring Data JPA, Hibernate, MyS
     │   │   ├── service/             reglas de negocio
     │   │   └── storage/             almacenamiento local y Cloudinary
     │   └── resources/
-    │       ├── templates/           vistas Thymeleaf
-    │       ├── static/              estilos, scripts e imágenes
+    │       ├── templates/           vistas Thymeleaf del panel administrativo
+    │       ├── static/              estilos, scripts e imágenes del panel
     │       └── application.properties
     └── test/java/...                pruebas automatizadas
 ```

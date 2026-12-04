@@ -114,7 +114,7 @@
               - libroId: identifica el libro.
               - formatoId: identifica su presentación comercial.
           -->
-          <td class="acciones-tabla">
+          <td><div class="acciones-tabla">
             <a class="boton boton-claro"
                th:href="@{/admin/libros/{libroId}/formatos/{formatoId}/editar(
             libroId=${libro.libroId},
@@ -146,7 +146,7 @@
                 Ocultar
               </button>
             </form>
-          </td>
+          </div></td>
 
         </tr>
 

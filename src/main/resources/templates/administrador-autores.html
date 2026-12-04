@@ -91,7 +91,7 @@
             <tr th:each="autor : ${autores}">
                 <td th:text="${autor.id}">1</td>
                 <td th:text="${autor.nombre}">Bram Stoker</td>
-                <td class="acciones-tabla">
+                <td><div class="acciones-tabla">
                     <!-- Acceso al formulario de edición. -->
                     <a class="boton boton-claro"
                        th:href="@{/admin/autores/{id}/editar(id=${autor.id})}">
@@ -109,7 +109,7 @@
                         </button>
 
                     </form>
-                </td>
+                </div></td>
             </tr>
 
             <!-- Mensaje cuando todavía no existen autores. -->

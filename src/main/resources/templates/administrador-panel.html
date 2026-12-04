@@ -175,12 +175,12 @@
           <td th:text="${s.formato == 'PASTA_DURA' ? 'Pasta dura' : (s.formato == 'PASTA_BLANDA' ? 'Pasta blanda' : 'Digital')}">Formato</td>
           <td th:text="${s.cantidad}">0</td>
           <td th:text="${s.stockMinimo}">0</td>
-          <td class="acciones-tabla">
+          <td><div class="acciones-tabla">
             <a class="boton boton-claro"
                th:href="@{/admin/inventario/formatos/{formatoId}/ajuste(formatoId=${s.formatoId})}">
               Ajustar inventario
             </a>
-          </td>
+          </div></td>
         </tr>
         </tbody>
       </table>

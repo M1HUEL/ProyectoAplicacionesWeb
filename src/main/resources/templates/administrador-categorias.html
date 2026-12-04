@@ -80,7 +80,7 @@
                     </td>
 
 
-                    <td class="acciones-tabla">
+                    <td><div class="acciones-tabla">
                         <!-- Acciones disponibles para categorías activas. -->
                         <th:block th:if="${categoria.activo}">
                             <a class="boton boton-claro"
@@ -108,7 +108,7 @@
                         <!-- Las categorías inactivas no pueden modificarse. -->
                         <span th:unless="${categoria.activo}"> No editable
                         </span>
-                    </td>
+                    </div></td>
 
 
                 </tr>

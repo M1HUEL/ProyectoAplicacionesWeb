@@ -39,9 +39,10 @@ public class DescargaDigitalService {
      * - La orden pertenece al cliente autenticado.
      * - El formato solicitado está incluido en la orden.
      * - El artículo adquirido es digital.
-     * - La orden no está cancelada. Las compras solo digitales
-     *   pueden descargarse de inmediato; las mixtas o físicas
-     *   requieren que la orden esté ENTREGADA.
+     * - La orden no está cancelada.
+     *
+     * El PDF se habilita desde que se confirma la compra, aunque
+     * la orden también incluya libros físicos que aún no se entregan.
      */
     public byte[] descargar(
             String correo,
@@ -74,19 +75,15 @@ public class DescargaDigitalService {
             );
         }
 
-        // Una compra solo digital está lista desde que se confirma.
-        // Las órdenes mixtas o físicas necesitan haberse entregado.
-        boolean soloDigital = orden.detalles().stream()
-                .allMatch(detalle -> "DIGITAL".equals(detalle.formato()));
-
+        // El contenido digital está disponible desde que existe la
+        // compra; solo se retira si la orden fue cancelada.
         boolean descargaAutorizada =
-                "ENTREGADO".equals(orden.estado())
-                        || (soloDigital && !"CANCELADO".equals(orden.estado()));
+                !"CANCELADO".equals(orden.estado());
 
         if (!descargaAutorizada) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
-                    "La descarga aún no está autorizada."
+                    "La orden está cancelada y ya no permite descargas."
             );
         }
 

@@ -1,6 +1,7 @@
 package com.itson.ProyectoAplicacionesWeb.storage;
 
 import com.cloudinary.Cloudinary;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -49,6 +50,7 @@ public class AlmacenamientoCloudinaryArchivos
      * Constructor usado por Spring. Las credenciales se leen de variables
      * de entorno y el cliente se construye al arrancar la aplicación.
      */
+    @Autowired
     public AlmacenamientoCloudinaryArchivos(
             @Value("${app.cloudinary.cloud-name:}") String cloudName,
             @Value("${app.cloudinary.api-key:}") String apiKey,

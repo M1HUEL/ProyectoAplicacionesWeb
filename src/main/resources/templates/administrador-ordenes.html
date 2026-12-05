@@ -158,7 +158,8 @@
                             La validación definitiva se realiza en OrdenCompraService.
                         -->
                         <form th:if="${orden.estado.name() == 'PENDIENTE'
-              or orden.estado.name() == 'PROCESANDO'}"
+              or orden.estado.name() == 'PROCESANDO'
+              or orden.estado.name() == 'LISTO_PARA_DESCARGAR'}"
                               th:action="@{/admin/ordenes/{id}/estado(id=${orden.id})}"
                               method="post"
                               data-confirmar="¿Cancelar esta orden? Esta acción no se puede deshacer.">
@@ -169,6 +170,25 @@
 
                             <button type="submit" class="boton boton-claro">
                                 Cancelar orden
+                            </button>
+
+                        </form>
+
+                        <!--
+                            Una orden solo digital queda lista para descargar
+                            y el personal puede darla por entregada.
+                        -->
+                        <form th:if="${orden.estado.name() == 'LISTO_PARA_DESCARGAR'}"
+                              th:action="@{/admin/ordenes/{id}/estado(id=${orden.id})}"
+                              method="post"
+                              data-confirmar="¿Marcar esta orden como entregada?">
+
+                            <input type="hidden"
+                                   name="nuevoEstado"
+                                   value="ENTREGADO"/>
+
+                            <button type="submit" class="boton boton-claro">
+                                Marcar entregada
                             </button>
 
                         </form>

@@ -246,6 +246,10 @@ public class OrdenCompraService {
             case ENVIADO ->
                     nuevoEstado == EstadoOrden.ENTREGADO;
 
+            case LISTO_PARA_DESCARGAR ->
+                    nuevoEstado == EstadoOrden.ENTREGADO
+                            || nuevoEstado == EstadoOrden.CANCELADO;
+
             case ENTREGADO, CANCELADO -> false;
         };
 

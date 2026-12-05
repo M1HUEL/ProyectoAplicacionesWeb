@@ -179,6 +179,12 @@ public class CheckoutService {
         // Crear la orden.
         OrdenCompra orden = new OrdenCompra(usuario, total);
 
+        // Las compras solo digitales no requieren preparación ni envío:
+        // quedan listas para descargar en cuanto se confirman.
+        if (!requiereEnvio) {
+            orden.setEstado(EstadoOrden.LISTO_PARA_DESCARGAR);
+        }
+
         // Incorporar la copia histórica, cuando corresponda.
         orden.setDireccionEnvio(direccionHistorica);
 

@@ -8,5 +8,6 @@ public enum EstadoOrden {
     PROCESANDO,
     ENVIADO,
     ENTREGADO,
+    LISTO_PARA_DESCARGAR,
     CANCELADO
 }

@@ -244,4 +244,34 @@ class InventarioServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> servicio.listarMovimientos(-1L));
     }
+
+    @Test
+    void reintegrarPorCancelacion_debeSumarExistenciasYRegistrarMovimiento() {
+
+        // Simula el inventario bloqueado durante la devolución.
+        when(itemStockRepository.buscarParaCompraConBloqueo(5L))
+                .thenReturn(Optional.of(inventario));
+
+        // Inventario inicial: 10 unidades.
+        // La cancelación debe devolver 2 unidades.
+        MovimientoInventario movimiento =
+                servicio.reintegrarPorCancelacion(5L, 2, 6L);
+
+        // Las existencias deben aumentar correctamente.
+        assertEquals(12, inventario.getCantidad());
+
+        // El movimiento debe conservar la trazabilidad.
+        assertEquals(MotivoAjuste.CORRECCION, movimiento.getMotivo());
+        assertEquals(2, movimiento.getDiferencia());
+        assertEquals(10, movimiento.getCantidadAnterior());
+        assertEquals(12, movimiento.getCantidadNueva());
+
+        // Debe identificar la orden que originó la devolución.
+        assertTrue(movimiento.getNota().contains("orden #6"));
+
+        // Debe persistirse el movimiento de inventario.
+        verify(movimientoRepository)
+                .save(any(MovimientoInventario.class));
+    }
+
 }

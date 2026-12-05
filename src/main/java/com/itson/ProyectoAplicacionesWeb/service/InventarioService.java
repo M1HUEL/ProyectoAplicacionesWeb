@@ -284,4 +284,69 @@ public class InventarioService {
         movimientoRepository.save(movimiento);
     }
 
+    /**
+     * Reintegra existencias físicas cuando se cancela una orden.
+     *
+     * Debe ejecutarse dentro de la misma transacción que modifica
+     * el estado de la orden, para garantizar la consistencia.
+     *
+     * @param formatoId presentación física adquirida.
+     * @param cantidad unidades que deben reintegrarse.
+     * @param ordenId orden que origina la devolución.
+     * @return movimiento de inventario registrado.
+     */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public MovimientoInventario reintegrarPorCancelacion(
+            Long formatoId,
+            int cantidad,
+            Long ordenId) {
+
+        validarIdentificador(formatoId);
+
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException(
+                    "La cantidad a reintegrar debe ser mayor que cero."
+            );
+        }
+
+        if (ordenId == null || ordenId <= 0) {
+            throw new IllegalArgumentException(
+                    "El identificador de la orden no es válido."
+            );
+        }
+
+        // Bloqueo pesimista para evitar modificaciones concurrentes.
+        ItemStock inventario = itemStockRepository
+                .buscarParaCompraConBloqueo(formatoId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "La presentación no tiene inventario físico."
+                ));
+
+        int cantidadAnterior = inventario.getCantidad();
+
+        // Utilizamos long para evitar desbordamiento en la suma.
+        long cantidadNueva = (long) cantidadAnterior + cantidad;
+
+        if (cantidadNueva > Integer.MAX_VALUE) {
+            throw new IllegalArgumentException(
+                    "El reintegro supera el máximo de existencias permitido."
+            );
+        }
+
+        inventario.setCantidad((int) cantidadNueva);
+
+        // Registramos la devolución para conservar la trazabilidad.
+        MovimientoInventario movimiento = new MovimientoInventario(
+                inventario,
+                MotivoAjuste.CORRECCION,
+                cantidad,
+                cantidadAnterior,
+                (int) cantidadNueva,
+                "Reintegro por cancelación de orden #" + ordenId,
+                "sistema"
+        );
+
+        return movimientoRepository.save(movimiento);
+    }
+
 }

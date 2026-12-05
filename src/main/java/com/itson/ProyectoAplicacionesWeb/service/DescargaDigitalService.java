@@ -3,9 +3,13 @@ package com.itson.ProyectoAplicacionesWeb.service;
 import com.itson.ProyectoAplicacionesWeb.dto.OrdenCompraResponseDTO;
 import com.itson.ProyectoAplicacionesWeb.storage.AlmacenamientoArchivos;
 
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+
+import java.io.IOException;
+import java.io.InputStream;
 
 /**
  * Gestiona la descarga de libros digitales.
@@ -87,10 +91,48 @@ public class DescargaDigitalService {
             );
         }
 
-        return almacenamiento.leer(CLAVE_PDF_DEMO)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.INTERNAL_SERVER_ERROR,
-                        "No se pudo recuperar el archivo digital."
-                ));
+        return leerPdfDemo();
+    }
+
+    /**
+     * Recupera el PDF de demostración desde el proveedor activo.
+     *
+     * El archivo también viaja dentro del JAR. Si el proveedor no
+     * lo tiene cargado (por ejemplo, Cloudinary sin el asset) o no
+     * responde, se usa esa copia empaquetada para que la descarga
+     * de demostración no dependa de la red.
+     */
+    private byte[] leerPdfDemo() {
+        byte[] archivo = null;
+
+        try {
+            archivo = almacenamiento.leer(CLAVE_PDF_DEMO).orElse(null);
+        } catch (RuntimeException e) {
+            // Se intenta el recurso empaquetado antes de fallar.
+        }
+
+        return archivo != null ? archivo : leerPdfEmpaquetado();
+    }
+
+    /** Lee la copia del PDF de demostración incluida en el JAR. */
+    private byte[] leerPdfEmpaquetado() {
+        ClassPathResource recurso = new ClassPathResource(CLAVE_PDF_DEMO);
+
+        if (!recurso.exists()) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "No se pudo recuperar el archivo digital."
+            );
+        }
+
+        try (InputStream entrada = recurso.getInputStream()) {
+            return entrada.readAllBytes();
+        } catch (IOException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "No se pudo recuperar el archivo digital.",
+                    e
+            );
+        }
     }
 }

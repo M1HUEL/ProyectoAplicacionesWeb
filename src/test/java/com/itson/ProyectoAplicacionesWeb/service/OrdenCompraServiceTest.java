@@ -12,8 +12,7 @@ import com.itson.ProyectoAplicacionesWeb.repository.OrdenCompraRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.never;
+
 import static org.mockito.ArgumentMatchers.any;
 import org.mockito.MockitoAnnotations;
 import org.springframework.http.HttpStatus;
@@ -25,10 +24,8 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.*;
 
 /**
  * Pruebas unitarias del servicio de órdenes de compra.
@@ -40,10 +37,16 @@ class OrdenCompraServiceTest {
 
     private OrdenCompraService ordenCompraService;
 
+    @Mock
+    private InventarioService inventarioService;
+
     @BeforeEach
     void configurar() {
         MockitoAnnotations.openMocks(this);
-        ordenCompraService = new OrdenCompraService(ordenCompraRepository);
+        ordenCompraService = new OrdenCompraService(
+                ordenCompraRepository,
+                inventarioService
+        );
     }
 
     /**
@@ -279,7 +282,7 @@ class OrdenCompraServiceTest {
         // Simula una orden que actualmente está pendiente.
         OrdenCompra orden = mock(OrdenCompra.class);
 
-        when(ordenCompraRepository.findById(ordenId))
+        when(ordenCompraRepository.buscarParaActualizarEstadoConBloqueo(ordenId))
                 .thenReturn(Optional.of(orden));
 
         when(orden.getEstado())
@@ -308,7 +311,7 @@ class OrdenCompraServiceTest {
         // Simula una orden que ya fue enviada.
         OrdenCompra orden = mock(OrdenCompra.class);
 
-        when(ordenCompraRepository.findById(ordenId))
+        when(ordenCompraRepository.buscarParaActualizarEstadoConBloqueo(ordenId))
                 .thenReturn(Optional.of(orden));
 
         when(orden.getEstado())
@@ -345,11 +348,12 @@ class OrdenCompraServiceTest {
         // Simula una orden en procesamiento.
         OrdenCompra orden = mock(OrdenCompra.class);
 
-        when(ordenCompraRepository.findById(ordenId))
+        when(ordenCompraRepository.buscarParaActualizarEstadoConBloqueo(ordenId))
                 .thenReturn(Optional.of(orden));
 
         when(orden.getEstado())
                 .thenReturn(EstadoOrden.PROCESANDO);
+        when(orden.getDetalles()).thenReturn(List.of());
 
         // Solicita la cancelación.
         OrdenCompra resultado = ordenCompraService.actualizarEstado(
@@ -586,6 +590,130 @@ class OrdenCompraServiceTest {
         );
 
         verifyNoInteractions(ordenCompraRepository);
+    }
+
+    @Test
+    void actualizarEstado_cancelacionMixta_reintegraSoloStockFisico() {
+
+        Long ordenId = 6L;
+
+        OrdenCompra orden = mock(OrdenCompra.class);
+
+        when(ordenCompraRepository
+                .buscarParaActualizarEstadoConBloqueo(ordenId))
+                .thenReturn(Optional.of(orden));
+
+        when(orden.getId()).thenReturn(ordenId);
+        when(orden.getEstado()).thenReturn(EstadoOrden.PENDIENTE);
+
+        // Presentación física: dos unidades.
+        FormatoLibro formatoFisico = mock(FormatoLibro.class);
+        when(formatoFisico.getFormato()).thenReturn(Formato.PASTA_DURA);
+        when(formatoFisico.getId()).thenReturn(10L);
+
+        DetalleOrden detalleFisico = mock(DetalleOrden.class);
+        when(detalleFisico.getFormatoLibro()).thenReturn(formatoFisico);
+        when(detalleFisico.getCantidad()).thenReturn(2);
+
+        // Presentación digital: no maneja inventario físico.
+        FormatoLibro formatoDigital = mock(FormatoLibro.class);
+        when(formatoDigital.getFormato()).thenReturn(Formato.DIGITAL);
+
+        DetalleOrden detalleDigital = mock(DetalleOrden.class);
+        when(detalleDigital.getFormatoLibro()).thenReturn(formatoDigital);
+
+        when(orden.getDetalles())
+                .thenReturn(List.of(detalleFisico, detalleDigital));
+
+        // Ejecutar cancelación.
+        ordenCompraService.actualizarEstado(
+                ordenId,
+                EstadoOrden.CANCELADO
+        );
+
+        // Solo deben reintegrarse los dos ejemplares físicos.
+        verify(inventarioService)
+                .reintegrarPorCancelacion(10L, 2, ordenId);
+
+        // No debe intentar reintegrar el formato digital.
+        verifyNoMoreInteractions(inventarioService);
+
+        // La orden debe quedar cancelada.
+        verify(orden).setEstado(EstadoOrden.CANCELADO);
+    }
+
+    @Test
+    void actualizarEstado_ordenYaCancelada_noDebeReintegrarStock() {
+
+        Long ordenId = 6L;
+
+        OrdenCompra orden = mock(OrdenCompra.class);
+
+        when(ordenCompraRepository
+                .buscarParaActualizarEstadoConBloqueo(ordenId))
+                .thenReturn(Optional.of(orden));
+
+        when(orden.getEstado()).thenReturn(EstadoOrden.CANCELADO);
+
+        // Intentar cancelar nuevamente la misma orden.
+        IllegalArgumentException excepcion = assertThrows(
+                IllegalArgumentException.class,
+                () -> ordenCompraService.actualizarEstado(
+                        ordenId,
+                        EstadoOrden.CANCELADO
+                )
+        );
+
+        assertTrue(excepcion.getMessage()
+                .contains("No se permite cambiar la orden"));
+
+        // No debe modificar el estado ni devolver existencias.
+        verify(orden, never()).setEstado(any(EstadoOrden.class));
+        verifyNoInteractions(inventarioService);
+    }
+
+    @Test
+    void actualizarEstado_siFallaReintegro_noDebeCambiarEstado() {
+
+        Long ordenId = 6L;
+
+        OrdenCompra orden = mock(OrdenCompra.class);
+
+        when(ordenCompraRepository
+                .buscarParaActualizarEstadoConBloqueo(ordenId))
+                .thenReturn(Optional.of(orden));
+
+        when(orden.getEstado()).thenReturn(EstadoOrden.PENDIENTE);
+        when(orden.getId()).thenReturn(ordenId);
+
+        FormatoLibro formato = mock(FormatoLibro.class);
+        when(formato.getFormato()).thenReturn(Formato.PASTA_DURA);
+        when(formato.getId()).thenReturn(10L);
+
+        DetalleOrden detalle = mock(DetalleOrden.class);
+        when(detalle.getFormatoLibro()).thenReturn(formato);
+        when(detalle.getCantidad()).thenReturn(1);
+
+        when(orden.getDetalles()).thenReturn(List.of(detalle));
+
+        // Simular un error durante el reintegro.
+        when(inventarioService.reintegrarPorCancelacion(
+                10L, 1, ordenId
+        )).thenThrow(new IllegalStateException(
+                "Error simulado de inventario"
+        ));
+
+        // La excepción debe propagarse.
+        assertThrows(
+                IllegalStateException.class,
+                () -> ordenCompraService.actualizarEstado(
+                        ordenId,
+                        EstadoOrden.CANCELADO
+                )
+        );
+
+        // La orden no debe marcarse como cancelada.
+        verify(orden, never()).setEstado(any(EstadoOrden.class));
     }
 
 }

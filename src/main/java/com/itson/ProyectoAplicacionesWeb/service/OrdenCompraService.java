@@ -6,6 +6,7 @@ import com.itson.ProyectoAplicacionesWeb.dto.OrdenCompraResponseDTO;
 import com.itson.ProyectoAplicacionesWeb.model.DetalleOrden;
 import com.itson.ProyectoAplicacionesWeb.model.EstadoOrden;
 import com.itson.ProyectoAplicacionesWeb.model.FormatoLibro;
+import com.itson.ProyectoAplicacionesWeb.model.Formato;
 import com.itson.ProyectoAplicacionesWeb.model.OrdenCompra;
 import com.itson.ProyectoAplicacionesWeb.repository.OrdenCompraRepository;
 import org.springframework.http.HttpStatus;
@@ -28,10 +29,14 @@ import java.util.List;
 public class OrdenCompraService {
 
     private final OrdenCompraRepository ordenCompraRepository;
+    private final InventarioService inventarioService;
 
-    // Inyección de dependencias mediante constructor.
-    public OrdenCompraService(OrdenCompraRepository ordenCompraRepository) {
+    public OrdenCompraService(
+            OrdenCompraRepository ordenCompraRepository,
+            InventarioService inventarioService) {
+
         this.ordenCompraRepository = ordenCompraRepository;
+        this.inventarioService = inventarioService;
     }
 
     /**
@@ -214,16 +219,25 @@ public class OrdenCompraService {
                 ));
     }
 
+
     /**
-     * Actualiza el estado de una orden respetando
-     * las transiciones permitidas.
+     * Actualiza el estado de una orden respetando las
+     * transiciones permitidas.
+     *
+     * Cuando la orden se cancela, reintegra las existencias
+     * físicas dentro de la misma transacción.
      */
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
-    public OrdenCompra actualizarEstado(Long ordenId, EstadoOrden nuevoEstado) {
+    public OrdenCompra actualizarEstado(
+            Long ordenId,
+            EstadoOrden nuevoEstado) {
 
-        // Recupera la orden existente.
-        OrdenCompra orden = buscarPorId(ordenId);
+        if (ordenId == null || ordenId <= 0) {
+            throw new IllegalArgumentException(
+                    "El identificador de la orden no es válido."
+            );
+        }
 
         if (nuevoEstado == null) {
             throw new IllegalArgumentException(
@@ -231,8 +245,17 @@ public class OrdenCompraService {
             );
         }
 
+        // Bloqueamos la orden para impedir modificaciones
+        // simultáneas sobre su estado.
+        OrdenCompra orden = ordenCompraRepository
+                .buscarParaActualizarEstadoConBloqueo(ordenId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No existe una orden con el identificador indicado."
+                ));
+
         EstadoOrden estadoActual = orden.getEstado();
 
+        // Conservamos las transiciones permitidas.
         boolean transicionValida = switch (estadoActual) {
 
             case PENDIENTE ->
@@ -260,10 +283,32 @@ public class OrdenCompraService {
             );
         }
 
-        // La entidad está administrada por JPA durante la transacción.
+        // La cancelación debe devolver las unidades físicas
+        // descontadas durante el checkout.
+        if (nuevoEstado == EstadoOrden.CANCELADO) {
+
+            for (DetalleOrden detalle : orden.getDetalles()) {
+
+                FormatoLibro formato = detalle.getFormatoLibro();
+
+                // Los formatos digitales no tienen inventario físico.
+                if (formato.getFormato() == Formato.DIGITAL) {
+                    continue;
+                }
+
+                inventarioService.reintegrarPorCancelacion(
+                        formato.getId(),
+                        detalle.getCantidad(),
+                        orden.getId()
+                );
+            }
+        }
+
+        // JPA persistirá el cambio dentro de la transacción.
         orden.setEstado(nuevoEstado);
 
         return orden;
     }
+
 
 }

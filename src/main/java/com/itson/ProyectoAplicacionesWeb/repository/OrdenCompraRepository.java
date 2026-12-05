@@ -3,7 +3,9 @@ package com.itson.ProyectoAplicacionesWeb.repository;
 
 import com.itson.ProyectoAplicacionesWeb.model.EstadoOrden;
 import com.itson.ProyectoAplicacionesWeb.model.OrdenCompra;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -119,6 +121,22 @@ public interface OrdenCompraRepository
      * Cuenta las órdenes registradas dentro de un rango de fechas.
      */
     long countByFechaBetween(LocalDateTime desde, LocalDateTime hasta);
+
+    /**
+     * Recupera una orden con bloqueo de escritura.
+     *
+     * Permite verificar y modificar su estado dentro
+     * de una transacción sin cancelaciones simultáneas.
+     */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+       SELECT o
+       FROM OrdenCompra o
+       WHERE o.id = :ordenId
+       """)
+    Optional<OrdenCompra> buscarParaActualizarEstadoConBloqueo(
+            @Param("ordenId") Long ordenId
+    );
 
     /**
      * Suma el total de las órdenes de un periodo, sin contar

@@ -15,12 +15,15 @@
 -- más de una vez sin duplicar los registros creados por esta guía.
 -- La limpieza del final usa los IDs exactos de cada tabla.
 --
--- Credenciales de los usuarios creados:
---   admin.demo@raudskinna.com  / Admin123!   (ADMIN)
---   cliente1@demo.com          / Cliente123! (USER)
---   cliente2@demo.com          / Cliente123! (USER)
---   cliente3@demo.com          / Cliente123! (USER)
---   cliente4@demo.com          / Cliente123! (USER)
+-- Credenciales de los clientes creados:
+--   cliente1@demo.com  / Cliente123! (USER)
+--   cliente2@demo.com  / Cliente123! (USER)
+--   cliente3@demo.com  / Cliente123! (USER)
+--   cliente4@demo.com  / Cliente123! (USER)
+--
+-- El administrador NO se crea en este script. DataInitializer lo
+-- registra al arrancar la aplicación como admin@raudskinna.com,
+-- usando la variable de entorno RAUDSKINNA_ADMIN_PASSWORD.
 -- =====================================================================
 
 USE libreria_raudskinna;
@@ -58,15 +61,13 @@ SELECT IF(
 ) AS verificacion_catalogo;
 
 -- ---------------------------------------------------------------------
--- 1. Usuarios
---    Todos los clientes usan la contraseña Cliente123!
---    El administrador demo usa la contraseña Admin123!
+-- 1. Usuarios clientes
+--    Todos usan la contraseña Cliente123!
+--    El administrador lo crea DataInitializer al arrancar.
 -- ---------------------------------------------------------------------
 INSERT IGNORE INTO usuarios
     (id, nombre, correo, telefono, contrasena, rol)
 VALUES
-    (9001, 'Administradora Demo', 'admin.demo@raudskinna.com', '6441000001',
-     '$2a$10$U31lFFGzut/1.XnL5yp8HOAu0mA6nmKb1a5nNuefGGy5yWpciV9RO', 'ADMIN'),
     (9002, 'María Fernanda López', 'cliente1@demo.com', '6441112233',
      '$2a$10$IQEoRpCTPRHe3xEMZVdpR.c.yHybyenSAQMheuHmuozDEKFfmB7eW', 'USER'),
     (9003, 'Carlos Alberto Ramírez', 'cliente2@demo.com', '6442223344',
@@ -293,7 +294,7 @@ INSERT IGNORE INTO movimientos_inventario
 SELECT
     9001, s.id, '2026-01-05 09:00:00', 'REPOSICION',
     s.cantidad, 0, s.cantidad,
-    'Carga inicial de inventario demo', 'Administradora Demo'
+    'Carga inicial de inventario demo', 'Administrador'
 FROM items_stock s
 INNER JOIN formatos_libro f ON f.id = s.formato_libro_id
 INNER JOIN libros l ON l.id = f.libro_id
@@ -305,7 +306,7 @@ INSERT IGNORE INTO movimientos_inventario
 SELECT
     9002, s.id, '2026-01-05 09:05:00', 'REPOSICION',
     s.cantidad, 0, s.cantidad,
-    'Carga inicial de inventario demo', 'Administradora Demo'
+    'Carga inicial de inventario demo', 'Administrador'
 FROM items_stock s
 INNER JOIN formatos_libro f ON f.id = s.formato_libro_id
 INNER JOIN libros l ON l.id = f.libro_id
@@ -317,7 +318,7 @@ INSERT IGNORE INTO movimientos_inventario
 SELECT
     9003, s.id, '2026-01-05 09:10:00', 'REPOSICION',
     s.cantidad, 0, s.cantidad,
-    'Carga inicial de inventario demo', 'Administradora Demo'
+    'Carga inicial de inventario demo', 'Administrador'
 FROM items_stock s
 INNER JOIN formatos_libro f ON f.id = s.formato_libro_id
 INNER JOIN libros l ON l.id = f.libro_id
@@ -329,7 +330,7 @@ INSERT IGNORE INTO movimientos_inventario
 SELECT
     9004, s.id, '2026-01-05 09:15:00', 'REPOSICION',
     s.cantidad, 0, s.cantidad,
-    'Carga inicial de inventario demo', 'Administradora Demo'
+    'Carga inicial de inventario demo', 'Administrador'
 FROM items_stock s
 INNER JOIN formatos_libro f ON f.id = s.formato_libro_id
 INNER JOIN libros l ON l.id = f.libro_id
@@ -341,7 +342,7 @@ INSERT IGNORE INTO movimientos_inventario
 SELECT
     9005, s.id, '2026-01-05 09:20:00', 'REPOSICION',
     s.cantidad, 0, s.cantidad,
-    'Carga inicial de inventario demo', 'Administradora Demo'
+    'Carga inicial de inventario demo', 'Administrador'
 FROM items_stock s
 INNER JOIN formatos_libro f ON f.id = s.formato_libro_id
 INNER JOIN libros l ON l.id = f.libro_id
@@ -353,7 +354,7 @@ INSERT IGNORE INTO movimientos_inventario
 SELECT
     9006, s.id, '2026-01-05 09:25:00', 'REPOSICION',
     s.cantidad, 0, s.cantidad,
-    'Carga inicial de inventario demo', 'Administradora Demo'
+    'Carga inicial de inventario demo', 'Administrador'
 FROM items_stock s
 INNER JOIN formatos_libro f ON f.id = s.formato_libro_id
 INNER JOIN libros l ON l.id = f.libro_id
@@ -365,7 +366,7 @@ INSERT IGNORE INTO movimientos_inventario
 SELECT
     9007, s.id, '2026-01-05 09:30:00', 'REPOSICION',
     s.cantidad, 0, s.cantidad,
-    'Carga inicial de inventario demo', 'Administradora Demo'
+    'Carga inicial de inventario demo', 'Administrador'
 FROM items_stock s
 INNER JOIN formatos_libro f ON f.id = s.formato_libro_id
 INNER JOIN libros l ON l.id = f.libro_id
@@ -377,7 +378,7 @@ INSERT IGNORE INTO movimientos_inventario
 SELECT
     9008, s.id, '2026-01-05 09:35:00', 'REPOSICION',
     s.cantidad, 0, s.cantidad,
-    'Carga inicial de inventario demo', 'Administradora Demo'
+    'Carga inicial de inventario demo', 'Administrador'
 FROM items_stock s
 INNER JOIN formatos_libro f ON f.id = s.formato_libro_id
 INNER JOIN libros l ON l.id = f.libro_id
@@ -389,7 +390,7 @@ COMMIT;
 -- 10. Resumen de la carga
 -- ---------------------------------------------------------------------
 SELECT 'usuarios' AS tabla, COUNT(*) AS filas
-FROM usuarios WHERE id IN (9001, 9002, 9003, 9004, 9005)
+FROM usuarios WHERE id IN (9002, 9003, 9004, 9005)
 UNION ALL
 SELECT 'direcciones', COUNT(*)
 FROM direcciones WHERE id IN (9001, 9002, 9003, 9004, 9005)
@@ -424,4 +425,4 @@ FROM movimientos_inventario WHERE id IN (9001, 9002, 9003, 9004, 9005, 9006, 900
 -- DELETE FROM items_carrito WHERE id IN (9001, 9002, 9003, 9004, 9005, 9006, 9007);
 -- DELETE FROM carritos_compra WHERE id IN (9001, 9002, 9003, 9004);
 -- DELETE FROM direcciones WHERE id IN (9001, 9002, 9003, 9004, 9005);
--- DELETE FROM usuarios WHERE id IN (9001, 9002, 9003, 9004, 9005);
+-- DELETE FROM usuarios WHERE id IN (9002, 9003, 9004, 9005);

@@ -80,36 +80,46 @@
                     </td>
 
 
-                    <td><div class="acciones-tabla">
-                        <!-- Acciones disponibles para categorías activas. -->
-                        <th:block th:if="${categoria.activo}">
-                            <a class="boton boton-claro"
-                               th:href="@{/admin/categorias/{id}/editar(id=${categoria.id})}">
-                                Editar
-                            </a>
+                    <td>
+                        <div class="acciones-tabla">
+                            <!-- Acciones disponibles para categorías activas. -->
+                            <th:block th:if="${categoria.activo}">
+                                <a class="boton boton-claro"
+                                   th:href="@{/admin/categorias/{id}/editar(id=${categoria.id})}">
+                                    Editar
+                                </a>
 
-                            <!-- Baja lógica mediante POST, protegida por CSRF. -->
-                            <form th:action="@{/admin/categorias/{id}/desactivar(id=${categoria.id})}"
-                                  method="post"
-                                  data-confirmar="¿Desactivar esta categoría? Dejará de estar disponible para clasificar libros.">
+                                <!-- Baja lógica mediante POST, protegida por CSRF. -->
+                                <form th:action="@{/admin/categorias/{id}/desactivar(id=${categoria.id})}"
+                                      method="post"
+                                      data-confirmar="¿Desactivar esta categoría? Dejará de estar disponible para clasificar libros.">
 
-                                <!--
-                                Desactiva una categoría mediante POST.
-                                La validación de la operación corresponde a CategoriaService.
-                                Spring Security protege el formulario mediante CSRF.
-                                -->
-                                <button class="boton boton-claro"
+                                    <!--
+                                    Desactiva una categoría mediante POST.
+                                    La validación de la operación corresponde a CategoriaService.
+                                    Spring Security protege el formulario mediante CSRF.
+                                    -->
+                                    <button class="boton boton-claro"
+                                            type="submit">
+                                        Desactivar
+                                    </button>
+                                </form>
+                            </th:block>
+
+                            <!-- Permite reactivar categorías previamente desactivadas. -->
+                            <form th:unless="${categoria.activo}"
+                                  th:action="@{/admin/categorias/{id}/reactivar(id=${categoria.id})}"
+                                  method="post">
+
+                                <button class="boton boton-primario"
                                         type="submit">
-                                    Desactivar
+                                    Reactivar
                                 </button>
+
                             </form>
-                        </th:block>
 
-                        <!-- Las categorías inactivas no pueden modificarse. -->
-                        <span th:unless="${categoria.activo}"> No editable
-                        </span>
-                    </div></td>
-
+                        </div>
+                    </td>
 
                 </tr>
                 </tbody>

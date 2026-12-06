@@ -251,5 +251,34 @@ public class CategoriaController {
         return "redirect:/admin/categorias";
     }
 
+    /**
+     * Reactiva una categoría desde el panel administrativo.
+     *
+     * Delega la operación a CategoriaService y utiliza
+     * POST/Redirect/GET para evitar reenvíos accidentales.
+     */
+    @PostMapping("/{id}/reactivar")
+    public String reactivarDesdeFormulario(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            categoriaService.reactivar(id);
+
+            redirectAttributes.addFlashAttribute(
+                    "mensaje",
+                    "Categoría reactivada correctamente."
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "error",
+                    e.getMessage()
+            );
+        }
+
+        return "redirect:/admin/categorias";
+    }
 
 }

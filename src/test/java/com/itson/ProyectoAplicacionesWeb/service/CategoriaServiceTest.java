@@ -388,4 +388,83 @@ class CategoriaServiceTest {
         verify(categoriaRepository, never()).save(any(Categoria.class));
     }
 
+    /**
+     * Verifica que una categoría inactiva pueda reactivarse
+     * sin eliminar ni reemplazar su registro.
+     */
+    @Test
+    void reactivar_debeHabilitarCategoriaInactiva() {
+
+        Long id = 2L;
+
+        Categoria categoria = new Categoria("Terror");
+        categoria.setActivo(false);
+
+        when(categoriaRepository.findById(id))
+                .thenReturn(Optional.of(categoria));
+
+        categoriaService.reactivar(id);
+
+        assertTrue(categoria.isActivo());
+
+        verify(categoriaRepository).save(categoria);
+        verify(categoriaRepository, never())
+                .delete(any(Categoria.class));
+    }
+
+    /**
+     * Verifica que no se pueda reactivar una categoría
+     * que ya se encuentra activa.
+     */
+    @Test
+    void reactivar_debeRechazarCategoriaYaActiva() {
+
+        Long id = 2L;
+
+        Categoria categoria = new Categoria("Terror");
+        categoria.setActivo(true);
+
+        when(categoriaRepository.findById(id))
+                .thenReturn(Optional.of(categoria));
+
+        IllegalArgumentException excepcion = assertThrows(
+                IllegalArgumentException.class,
+                () -> categoriaService.reactivar(id)
+        );
+
+        assertEquals(
+                "La categoría ya se encuentra activa.",
+                excepcion.getMessage()
+        );
+
+        verify(categoriaRepository, never())
+                .save(any(Categoria.class));
+    }
+
+    /**
+     * Verifica que no pueda reactivarse una categoría
+     * que no existe en el repositorio.
+     */
+    @Test
+    void reactivar_debeRechazarCategoriaInexistente() {
+
+        Long id = 999L;
+
+        when(categoriaRepository.findById(id))
+                .thenReturn(Optional.empty());
+
+        IllegalArgumentException excepcion = assertThrows(
+                IllegalArgumentException.class,
+                () -> categoriaService.reactivar(id)
+        );
+
+        assertEquals(
+                "No se encontró la categoría solicitada.",
+                excepcion.getMessage()
+        );
+
+        verify(categoriaRepository, never())
+                .save(any(Categoria.class));
+    }
+
 }

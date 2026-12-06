@@ -127,6 +127,28 @@ public class CategoriaService {
     }
 
     /**
+     * Reactiva una categoría previamente desactivada.
+     *
+     * Conserva su identificador y las relaciones
+     * existentes con los libros.
+     */
+    @Transactional
+    public void reactivar(Long id) {
+
+        Categoria categoria = buscarPorId(id);
+
+        if (categoria.isActivo()) {
+            throw new IllegalArgumentException(
+                    "La categoría ya se encuentra activa."
+            );
+        }
+
+        categoria.setActivo(true);
+
+        categoriaRepository.save(categoria);
+    }
+
+    /**
      * Verifica el nombre de una categoría.
      *
      * Esta validación corresponde a Service y no a Model.
